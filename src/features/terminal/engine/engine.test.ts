@@ -82,7 +82,7 @@ describe("command run()", () => {
 	it("resume opens the PDF in a new tab", () => {
 		const ctx = makeCtx();
 		findCommand("resume")!.run(ctx);
-		expect(ctx.openUrl).toHaveBeenCalledWith("/resume.pdf");
+		expect(ctx.openUrl).toHaveBeenCalledWith("/saddat_hasan_resume_se.pdf");
 	});
 
 	it("help lists grouped commands", () => {

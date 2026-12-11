@@ -144,7 +144,7 @@ export const siteData: SiteData = {
 			"AI product development — LLM & OpenAI API integration",
 			"Performance optimization & scalable architecture",
 		],
-		resumeUrl: "/resume.pdf",
+		resumeUrl: "/saddat_hasan_resume_se.pdf",
 		available: true,
 		availabilityNote: "Available for select work",
 	},
