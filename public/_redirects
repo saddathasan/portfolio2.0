@@ -1,2 +1,5 @@
+# Old resume link: keep links shared before the rename working.
+/resume.pdf /saddat_hasan_resume_se.pdf 301
+
 # SPA fallback: serve index.html for any path with no matching file or function.
 /* /index.html 200

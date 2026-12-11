@@ -60,7 +60,7 @@ export const systemCommands: Command[] = [
 		aliases: ["cv"],
 		group: "Profile",
 		run: ({ openUrl }) => {
-			openUrl("/resume.pdf");
+			openUrl("/saddat_hasan_resume_se.pdf");
 			return "Opening résumé in a new tab…";
 		},
 	},

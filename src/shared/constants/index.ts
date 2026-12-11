@@ -231,7 +231,7 @@ export const NAVIGATION_LINKS = [
 	{ to: "/about", children: "About" },
 	{ to: "/contact", children: "Contact" },
 	{
-		href: "/resume.pdf",
+		href: "/saddat_hasan_resume_se.pdf",
 		children: "Resume",
 		external: true,
 	},
@@ -262,7 +262,7 @@ export const MOBILE_NAVIGATION_LINKS = [
 	{ to: "/about", children: "About" },
 	{ to: "/contact", children: "Contact" },
 	{
-		href: "/resume.pdf",
+		href: "/saddat_hasan_resume_se.pdf",
 		children: "Resume",
 		external: true,
 	},
