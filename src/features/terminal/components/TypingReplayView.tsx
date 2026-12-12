@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useReplay } from "@/features/typing/hooks/useReplay";
 import type { ReplayRecord } from "@/features/typing/lib/types";
-import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
+import { reducedMotion } from "@/features/typing/lib/motion";
 
 /** Payload of the `replay` command. */
 export interface TypingReplayPayload {
@@ -15,13 +15,12 @@ export interface TypingReplayPayload {
 export function TypingReplayView({ data }: { data: TypingReplayPayload }) {
 	const { record } = data;
 	const replay = useReplay(record.ev);
-	const reduce = usePrefersReducedMotion();
 	const { start, finish } = replay;
 
 	useEffect(() => {
-		if (reduce) finish();
+		if (reducedMotion()) finish();
 		else start();
-	}, [reduce, start, finish]);
+	}, [start, finish]);
 
 	return (
 		<div className="mb-4 max-w-2xl">
