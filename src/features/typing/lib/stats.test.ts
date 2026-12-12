@@ -22,8 +22,8 @@ describe("typing stats on the snapshot", () => {
 	});
 
 	it("reproduces the build script's yearly quantiles", () => {
-		const strip = ({ back: _back, ...y }: TypingSnapshot["years"][number]) => y;
-		expect(yearlyQuantiles(races)).toEqual(snap.years.map(strip));
+		const withoutBack = snap.years.map((y) => ({ ...y, back: undefined }));
+		expect(yearlyQuantiles(races)).toEqual(withoutBack);
 	});
 
 	it("matches the climb copy: past 52 WPM at race 2,148, for good from 2,715", () => {
