@@ -37,6 +37,9 @@ function NavLinks({
 			<Link to="/git-profile" onClick={onNavigate} className={item}>
 				GitHub
 			</Link>
+			<Link to="/typing" onClick={onNavigate} className={item}>
+				Typing
+			</Link>
 			<Link
 				to="/"
 				onClick={() => {

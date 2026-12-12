@@ -39,6 +39,7 @@ export function CommandPalette() {
 			{ group: "Go to", label: "Experience", perform: go("/home", "experience") },
 			{ group: "Go to", label: "Contact", perform: go("/home", "contact") },
 			{ group: "Go to", label: "Git Profile", perform: go("/git-profile") },
+			{ group: "Go to", label: "Typing", hint: "/typing", perform: go("/typing") },
 			{ group: "Actions", label: "Download résumé", perform: openUrl("/saddat_hasan_resume_se.pdf") },
 			{ group: "Actions", label: "Email me", perform: openUrl(`mailto:${EMAIL}`) },
 			{ group: "Social", label: "GitHub", perform: openUrl("https://github.com/saddathasan") },

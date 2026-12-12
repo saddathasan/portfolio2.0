@@ -69,6 +69,7 @@ function buildSitemap(posts: PostMeta[]): string {
 		{ loc: "/home", priority: "0.9" },
 		{ loc: "/blog", priority: "0.7" },
 		{ loc: "/git-profile", priority: "0.6" },
+		{ loc: "/typing", priority: "0.6" },
 		...categories.map((c) => ({ loc: `/blog/${c}`, priority: "0.5" })),
 		...posts.map((p) => ({
 			loc: p.path,
