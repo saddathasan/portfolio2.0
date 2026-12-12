@@ -73,13 +73,13 @@ export function TopBar() {
 				</a>
 
 				{/* Desktop: inline links + theme toggle */}
-				<div className="hidden items-center gap-x-5 sm:flex">
+				<div className="hidden items-center gap-x-4 whitespace-nowrap md:flex">
 					<NavLinks />
 					<ThemeToggle className="-mr-1" />
 				</div>
 
 				{/* Mobile: theme toggle + menu toggle */}
-				<div className="flex items-center gap-1 sm:hidden">
+				<div className="flex items-center gap-1 md:hidden">
 					<ThemeToggle />
 					<button
 						type="button"
@@ -106,7 +106,7 @@ export function TopBar() {
 			{open && (
 				<div
 					id="mobile-nav"
-					className="border-t border-line bg-[var(--surface-nav)] backdrop-blur-md sm:hidden"
+					className="border-t border-line bg-[var(--surface-nav)] backdrop-blur-md md:hidden"
 				>
 					<div className="mx-auto max-w-[44rem] divide-y divide-line px-6 py-1">
 						<NavLinks stacked onNavigate={close} />
