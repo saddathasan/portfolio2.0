@@ -3,16 +3,42 @@ import {
 	companyPeriod,
 	formatPeriod,
 	type Company,
+	type Role,
 } from "@/data/site";
 
-// One company: name + span, the promotion ladder (each role + its dates), an
-// optional note, then the highlights from the most senior role. When a company
-// has a single role, the role is shown inline (no redundant second date line).
+// One role's highlights and stack line. Shared by single- and multi-role companies.
+function RoleDetails({ role }: { role: Role }) {
+	const highlights = role.highlights ?? [];
+	const tech = role.technologies ?? [];
+	return (
+		<>
+			{highlights.length ? (
+				<ul className="mt-3 space-y-2 border-l border-line pl-4">
+					{highlights.map((h) => (
+						<li
+							key={h.slice(0, 32)}
+							className="text-[0.92rem] leading-[1.6] text-ink-soft"
+						>
+							{h}
+						</li>
+					))}
+				</ul>
+			) : null}
+			{tech.length ? (
+				<p className="mt-3 text-[0.8rem] leading-[1.6] text-ink-muted">
+					{tech.join("  ·  ")}
+				</p>
+			) : null}
+		</>
+	);
+}
+
+// One company: name + span, an optional note, then each role newest-first with
+// its own dates, highlights and stack, so a promotion history reads top-down.
 function CompanyItem({ company }: { company: Company }) {
 	const span = companyPeriod(company);
-	const senior = company.roles[company.roles.length - 1];
-	const highlights = senior.highlights ?? [];
-	const multiRole = company.roles.length > 1;
+	const roles = [...company.roles].reverse();
+	const multiRole = roles.length > 1;
 
 	return (
 		<div className="border-t border-line py-6">
@@ -33,52 +59,33 @@ function CompanyItem({ company }: { company: Company }) {
 				</p>
 			) : null}
 
-			{multiRole ? (
-				<ol className="mt-3 space-y-1.5">
-					{company.roles.map((role) => {
-						const period = formatPeriod(role.start, role.end);
-						return (
-							<li
-								key={role.title}
-								className="flex items-baseline justify-between gap-4 text-[0.95rem]"
-							>
-								<span className="text-ink-soft">{role.title}</span>
-								{period ? (
-									<span className="shrink-0 tabular-nums text-ink-muted">
-										{period}
-									</span>
-								) : null}
-							</li>
-						);
-					})}
-				</ol>
-			) : (
-				<p className="mt-1 text-[0.95rem] text-ink-soft">
-					{senior.title}
-					{senior.type ? (
-						<span className="text-ink-muted"> · {senior.type}</span>
-					) : null}
-				</p>
-			)}
-
 			{company.note ? (
-				<p className="mt-2 text-[0.85rem] italic text-ink-muted">
+				<p className="mt-1 text-[0.85rem] italic text-ink-muted">
 					{company.note}
 				</p>
 			) : null}
 
-			{highlights.length ? (
-				<ul className="mt-4 space-y-2 border-l border-line pl-4">
-					{highlights.map((h) => (
-						<li
-							key={h.slice(0, 32)}
-							className="text-[0.92rem] leading-[1.6] text-ink-soft"
-						>
-							{h}
-						</li>
-					))}
-				</ul>
-			) : null}
+			{roles.map((role) => {
+				const period = multiRole ? formatPeriod(role.start, role.end) : "";
+				return (
+					<div key={role.title} className={multiRole ? "mt-5" : "mt-1"}>
+						<div className="flex items-baseline justify-between gap-4 text-[0.95rem]">
+							<span className="text-ink-soft">
+								{role.title}
+								{role.type ? (
+									<span className="text-ink-muted"> · {role.type}</span>
+								) : null}
+							</span>
+							{period ? (
+								<span className="shrink-0 tabular-nums text-ink-muted">
+									{period}
+								</span>
+							) : null}
+						</div>
+						<RoleDetails role={role} />
+					</div>
+				);
+			})}
 		</div>
 	);
 }
