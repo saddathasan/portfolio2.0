@@ -34,7 +34,7 @@ export function typingMarkdown(): string {
 		// One block per 4 WPM keeps the longest bar under 20 characters, so it fits a phone.
 		...shown.map((y) => `${y.y}  ${y.med.toFixed(1).padStart(4)}  ${"█".repeat(Math.round(y.med / 4))}`),
 		"",
-		`Numbers from my export of ${s.last}.`,
+		`Numbers from my export of ${Number(s.last.slice(8))} ${monthYear(s.last)}.`,
 		"Type 'replay' to watch my best race at real speed, or 'open typing' for the full story with charts.",
 	].join("\n");
 }
