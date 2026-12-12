@@ -36,7 +36,9 @@ export function yearlyQuantiles(races: RaceRow[]): YearStats[] {
 	const byYear = new Map<number, number[]>();
 	for (const r of races) {
 		const y = Number(r[1].slice(0, 4));
-		byYear.set(y, [...(byYear.get(y) ?? []), r[2]]);
+		const list = byYear.get(y);
+		if (list) list.push(r[2]);
+		else byYear.set(y, [r[2]]);
 	}
 	return [...byYear]
 		.sort((a, b) => a[0] - b[0])

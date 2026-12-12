@@ -14,6 +14,13 @@ export function monthYear(date: string, short = false): string {
 	return `${short ? m.slice(0, 3) : m} ${date.slice(0, 4)}`;
 }
 
-/** Shared number formatting: thousands separators, at most `decimals` places. */
-export const formatNumber = (x: number, decimals = 0) =>
-	x.toLocaleString("en", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+// toLocaleString builds a new formatter per call, which showed up in profiles when count-ups
+// format every frame; one cached Intl.NumberFormat per precision is far cheaper.
+const formatters = new Map<number, Intl.NumberFormat>();
+
+/** Shared number formatting: thousands separators, exactly `decimals` places. */
+export function formatNumber(x: number, decimals = 0): string {
+	let f = formatters.get(decimals);
+	if (!f) formatters.set(decimals, (f = new Intl.NumberFormat("en", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })));
+	return f.format(x);
+}
