@@ -39,13 +39,16 @@ export function Lane({ title, meta, text, typed, ms, tone, finalWpm }: LaneProps
 				<span>{stats}</span>
 			</div>
 			<p className="min-h-[3.3em] break-words font-mono text-[0.95rem] leading-[1.65] text-[var(--t-rest)] sm:text-[1.05rem]">
-				{[...typed].map((c, i) =>
-					c === text[i] ? (
-						<span key={i} className={t.ok}>
+				{/* The correct prefix is one text node; only the few characters after it get their own
+				    spans, so a frame costs a handful of nodes instead of one per character. */}
+				<span className={t.ok}>{typed.slice(0, ok)}</span>
+				{[...typed.slice(ok)].map((c, k) =>
+					c === text[ok + k] ? (
+						<span key={k} className={t.ok}>
 							{c}
 						</span>
 					) : (
-						<span key={i} className="rounded-sm bg-[var(--t-err)] text-white">
+						<span key={k} className="rounded-sm bg-[var(--t-err)] text-white">
 							{c === " " ? "·" : c}
 						</span>
 					),
