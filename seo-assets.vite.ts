@@ -10,9 +10,9 @@ import type { Plugin } from "vite";
 
    BASE must match src/shared/seo/config.ts → SITE.url. */
 const BASE = "https://saddathasan.dev";
-const TITLE = "Saddat Hasan — Full-Stack & DevOps Engineer";
+const TITLE = "Saddat Hasan — Senior Engineer";
 const DESC =
-	"Terminal-first portfolio and writing on React architecture, CI/CD and infrastructure.";
+	"Terminal-first portfolio and writing on system design, software architecture and full-stack engineering.";
 
 interface PostMeta {
 	slug: string;
