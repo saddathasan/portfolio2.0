@@ -26,8 +26,8 @@ export function rolling50(races: RaceRow[]): number[] {
 /** Personal-best line already shaped as steps: each best holds flat until the next one. */
 export function personalBestSteps(races: RaceRow[]): { n: number; wpm: number }[] {
 	const bests: { n: number; wpm: number }[] = [];
-	for (const [n, , wpm] of races) if (wpm > (bests.at(-1)?.wpm ?? 0)) bests.push({ n, wpm });
-	const last = races.at(-1)?.[0] ?? 0;
+	for (const [n, , wpm] of races) if (wpm > (bests.length ? bests[bests.length - 1].wpm : 0)) bests.push({ n, wpm });
+	const last = races.length ? races[races.length - 1][0] : 0;
 	return bests.flatMap((b, i) => [b, { n: bests[i + 1]?.n ?? last, wpm: b.wpm }]);
 }
 

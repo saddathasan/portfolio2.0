@@ -30,4 +30,4 @@ export function correctPrefix(buf: string[], text: string): number {
 export const wpmFor = (chars: number, ms: number) => (ms > 0 ? chars / 5 / (ms / 60000) : 0);
 
 /** Duration of a replay: the time of its last event. */
-export const replayLength = (events: ReplayEvent[]) => events.at(-1)?.[0] ?? 0;
+export const replayLength = (events: ReplayEvent[]) => events.length ? events[events.length - 1][0] : 0;

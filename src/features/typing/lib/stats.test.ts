@@ -32,7 +32,7 @@ describe("typing stats on the snapshot", () => {
 
 	it("shapes personal bests as steps ending at the last race", () => {
 		const steps = personalBestSteps(races);
-		expect(steps.at(-1)).toEqual({ n: races.at(-1)![0], wpm: snap.summary.best });
+		expect(steps[steps.length - 1]).toEqual({ n: races[races.length - 1][0], wpm: snap.summary.best });
 		for (let i = 0; i < steps.length; i += 2) expect(steps[i].wpm).toBe(steps[i + 1].wpm);
 	});
 
