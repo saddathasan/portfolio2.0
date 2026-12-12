@@ -6,6 +6,7 @@ import { StackSection } from "./components/sections/StackSection";
 import { EducationSection } from "./components/sections/EducationSection";
 import { CertificatesSection } from "./components/sections/CertificatesSection";
 import { ContactSection } from "./components/sections/ContactSection";
+import { TypingSection } from "./components/sections/TypingSection";
 
 export interface HomeSection {
 	/** Anchor id (used for #links and scroll targets). Keep unique + url-safe. */
@@ -43,6 +44,7 @@ export const homeSections: HomeSection[] = [
 	{ id: "stack", title: "Stack", Component: StackSection },
 	{ id: "education", title: "Education", Component: EducationSection },
 	{ id: "certificates", title: "Certificates", Component: CertificatesSection },
+	{ id: "typing", title: "Typing", Component: TypingSection },
 	{
 		id: "contact",
 		title: "Contact",
