@@ -1,7 +1,7 @@
 /* Chapter 02: every race in order with the 50-race average and personal bests. The chart
    renders once, finished; a page-coloured cover over the plot slides away left to right so
    the history still appears in race order, as a compositor-only transform. */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { defineChart, dot, lineY, rect, ruleX, ruleY, text } from "@tanstack/charts";
 import type { ChartBounds } from "@tanstack/charts";
 import { Chart } from "@tanstack/charts/react/canvas";
@@ -90,8 +90,21 @@ export function Climb({ races }: { races: RaceRow[] }) {
 	const p = usePalette();
 	const phone = useMediaQuery("(max-width: 640px)");
 	const [fit, setFit] = useState<"off" | "on">("off");
-	// Mount a screen early so the one-off chart build happens before the reveal is watched.
+	// The one-off chart build (~100 ms on a slow phone) should never land mid-scroll: do it in the
+	// first idle moment after load, or a screen early if the visitor scrolls there first.
 	const [nearRef, near] = useInView<HTMLDivElement>(0, "0px 0px 600px 0px");
+	const [idle, setIdle] = useState(false);
+	useEffect(() => {
+		let idleId = 0;
+		// Wait out the hero count-up first, so the build does not steal its frames.
+		const timer = setTimeout(() => {
+			if ("requestIdleCallback" in window) idleId = requestIdleCallback(() => setIdle(true), { timeout: 3000 });
+		}, 1200);
+		return () => {
+			clearTimeout(timer);
+			if (idleId) cancelIdleCallback(idleId);
+		};
+	}, []);
 	const [seenRef, seen] = useInView<HTMLDivElement>(0.3);
 	const [bounds, setBounds] = useState<ChartBounds | null>(null);
 	const [skipReveal] = useState(reducedMotion);
@@ -153,7 +166,7 @@ export function Climb({ races }: { races: RaceRow[] }) {
 			/>
 			<div ref={nearRef} style={{ minHeight: height }} className="relative text-ink-muted">
 				<div ref={seenRef}>
-					{near ? <ClimbChart races={races} avg={stats.avg} fit={fit === "on"} p={p} phone={phone} height={height} onBounds={sameBounds} /> : null}
+					{near || idle ? <ClimbChart races={races} avg={stats.avg} fit={fit === "on"} p={p} phone={phone} height={height} onBounds={sameBounds} /> : null}
 				</div>
 				{bounds && !skipReveal ? (
 					<div
