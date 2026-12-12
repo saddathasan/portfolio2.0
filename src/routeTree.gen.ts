@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TypingRouteImport } from './routes/typing'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as GitProfileRouteImport } from './routes/git-profile'
@@ -21,6 +22,11 @@ import { Route as IbExtensionPrivacyPolicyRouteImport } from './routes/ib-extens
 import { Route as BlogCategoryIndexRouteImport } from './routes/blog.$category.index'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.$category.$slug'
 
+const TypingRoute = TypingRouteImport.update({
+  id: '/typing',
+  path: '/typing',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/typing.lazy').then((d) => d.Route))
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/git-profile': typeof GitProfileRoute
   '/home': typeof HomeRoute
   '/projects': typeof ProjectsRoute
+  '/typing': typeof TypingRoute
   '/ib-extension/privacy-policy': typeof IbExtensionPrivacyPolicyRoute
   '/blog': typeof BlogIndexRoute
   '/blog/$category/$slug': typeof BlogCategorySlugRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/git-profile': typeof GitProfileRoute
   '/home': typeof HomeRoute
   '/projects': typeof ProjectsRoute
+  '/typing': typeof TypingRoute
   '/ib-extension/privacy-policy': typeof IbExtensionPrivacyPolicyRoute
   '/blog': typeof BlogIndexRoute
   '/blog/$category/$slug': typeof BlogCategorySlugRoute
@@ -117,6 +125,7 @@ export interface FileRoutesById {
   '/git-profile': typeof GitProfileRoute
   '/home': typeof HomeRoute
   '/projects': typeof ProjectsRoute
+  '/typing': typeof TypingRoute
   '/ib-extension/privacy-policy': typeof IbExtensionPrivacyPolicyRoute
   '/blog/': typeof BlogIndexRoute
   '/blog/$category/$slug': typeof BlogCategorySlugRoute
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/git-profile'
     | '/home'
     | '/projects'
+    | '/typing'
     | '/ib-extension/privacy-policy'
     | '/blog'
     | '/blog/$category/$slug'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
     | '/git-profile'
     | '/home'
     | '/projects'
+    | '/typing'
     | '/ib-extension/privacy-policy'
     | '/blog'
     | '/blog/$category/$slug'
@@ -158,6 +169,7 @@ export interface FileRouteTypes {
     | '/git-profile'
     | '/home'
     | '/projects'
+    | '/typing'
     | '/ib-extension/privacy-policy'
     | '/blog/'
     | '/blog/$category/$slug'
@@ -172,6 +184,7 @@ export interface RootRouteChildren {
   GitProfileRoute: typeof GitProfileRoute
   HomeRoute: typeof HomeRoute
   ProjectsRoute: typeof ProjectsRoute
+  TypingRoute: typeof TypingRoute
   IbExtensionPrivacyPolicyRoute: typeof IbExtensionPrivacyPolicyRoute
   BlogIndexRoute: typeof BlogIndexRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
@@ -180,6 +193,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/typing': {
+      id: '/typing'
+      path: '/typing'
+      fullPath: '/typing'
+      preLoaderRoute: typeof TypingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -268,6 +288,7 @@ const rootRouteChildren: RootRouteChildren = {
   GitProfileRoute: GitProfileRoute,
   HomeRoute: HomeRoute,
   ProjectsRoute: ProjectsRoute,
+  TypingRoute: TypingRoute,
   IbExtensionPrivacyPolicyRoute: IbExtensionPrivacyPolicyRoute,
   BlogIndexRoute: BlogIndexRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
