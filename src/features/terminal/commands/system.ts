@@ -66,14 +66,18 @@ export const systemCommands: Command[] = [
 	},
 	{
 		name: "open",
-		description: "Open a URL in a new tab, or a blog post in the GUI",
-		usage: "open <url|post-slug>",
+		description: "Open a URL in a new tab, or a page or blog post in the GUI",
+		usage: "open <url|typing|post-slug>",
 		group: "System",
 		run: ({ argStr, openUrl, navigate }) => {
 			if (!argStr) return "open: missing operand";
 			if (argStr.startsWith("http") || argStr.startsWith("/")) {
 				openUrl(argStr);
 				return `Opening ${argStr}…`;
+			}
+			if (argStr === "typing") {
+				navigate("/typing");
+				return "Opening the typing story…";
 			}
 			// Otherwise treat it as a blog slug → the GUI article.
 			const slug = argStr.replace(/\.md$/, "");

@@ -6,6 +6,7 @@ import type {
 	BlogPostPayload,
 } from "@/features/blog/lib/terminal-fs";
 import { terminalMdxComponents } from "@/features/blog/components/terminal-mdx-components";
+import { TypingReplayView, type TypingReplayPayload } from "./TypingReplayView";
 
 /* ───────────────────────────────────────────────────────────────────────────
    Terminal output — restrained, near-monochrome presentation.
@@ -317,6 +318,9 @@ export function OutputDisplay({ content }: OutputDisplayProps) {
 		}
 		if (content.displayType === "markdown") {
 			return <MarkdownFileView data={content as unknown as MarkdownFilePayload} />;
+		}
+		if (content.displayType === "typing-replay") {
+			return <TypingReplayView data={content as unknown as TypingReplayPayload} />;
 		}
 		if (content.displayType === "blog-listing") {
 			return <BlogListingView data={content as unknown as BlogListingPayload} />;

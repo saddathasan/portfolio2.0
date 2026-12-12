@@ -2,6 +2,7 @@ import { aboutInfo } from "@/data/about";
 import { skills } from "@/data/skills";
 import { experiences } from "@/data/experience";
 import { projectsMarkdown } from "../lib/projects-doc";
+import { bestRace, typingMarkdown } from "../lib/typing-doc";
 import { contactInfo } from "@/data/contact";
 import type { Command } from "../engine/types";
 
@@ -37,6 +38,18 @@ export const infoCommands: Command[] = [
 		description: "Every project, newest first (same as cat projects.md)",
 		group: "Profile",
 		run: () => ({ displayType: "markdown", text: projectsMarkdown() }),
+	},
+	{
+		name: "typing",
+		description: "My TypeRacer numbers (same as cat typing.md)",
+		group: "Profile",
+		run: () => ({ displayType: "markdown", text: typingMarkdown() }),
+	},
+	{
+		name: "replay",
+		description: "Watch my best TypeRacer race at real speed",
+		group: "Profile",
+		run: () => ({ displayType: "typing-replay", record: bestRace }),
 	},
 	{
 		name: "contact",

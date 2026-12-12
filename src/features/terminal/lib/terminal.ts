@@ -3,6 +3,7 @@ import { contactInfo } from "@/data/contact";
 import { experiences } from "@/data/experience";
 import { skills } from "@/data/skills";
 import { projectsJson, projectsMarkdown } from "./projects-doc";
+import { typingMarkdown } from "./typing-doc";
 import { buildBlogDirectory } from "@/features/blog/lib/terminal-fs";
 import type { BlogListingPayload } from "@/features/blog/lib/terminal-fs";
 
@@ -51,6 +52,11 @@ export const initialFileSystem: FileSystemNode = {
 			type: "file",
 			content: { displayType: "markdown", text: projectsMarkdown() },
 		},
+		"typing.md": {
+			name: "typing.md",
+			type: "file",
+			content: { displayType: "markdown", text: typingMarkdown() },
+		},
 		"projects.json": {
 			name: "projects.json",
 			type: "file",
@@ -83,6 +89,7 @@ Type 'ls' to list files.
 Type 'cat [filename]' to view content.
 Type 'cd [directory]' to navigate.
 Type 'cat projects.md' to see the projects I have worked on.
+Type 'cat typing.md' for my typing numbers, or 'replay' to watch my best race.
 			`.trim(),
 		},
 	},
