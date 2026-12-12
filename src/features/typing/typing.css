@@ -1,0 +1,42 @@
+/* Accent tokens for /typing, scoped under .typing-root inside the elegant .gui-root theme.
+   The same hues live in lib/palette.ts for chart marks, which need concrete colours. */
+.typing-root {
+	--t-s1: #2470d6;
+	--t-s2: #e8692a;
+	--t-past: #a39d92;
+	--t-err: #d64545;
+	--t-rest: #c4bcae;
+}
+.typing-root.gui-dark {
+	--t-s1: #5ea3f2;
+	--t-s2: #f5894f;
+	--t-past: #7e828c;
+	--t-err: #d9534f;
+	--t-rest: #4d5260;
+}
+
+/* Blinking text caret for the ghost race lanes. */
+.typing-caret {
+	display: inline-block;
+	width: 2px;
+	height: 1.15em;
+	margin: 0 -1px;
+	vertical-align: -0.2em;
+	animation: typing-blink 1s steps(1) infinite;
+}
+@keyframes typing-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* Chart tooltips inherit the page font instead of the library default. */
+.typing-root .ts-chart-host {
+	font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.typing-caret {
+		animation: none;
+	}
+}
