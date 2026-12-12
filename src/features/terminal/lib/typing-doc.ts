@@ -1,20 +1,21 @@
-/* The terminal's typing.md: my TypeRacer numbers as text, from the snapshot's summary and
-   years. Named JSON imports keep the race array (only /typing needs it) out of the terminal. */
-import { bestReplay, summary, years } from "@/data/typing/typing.json";
-import type { ReplayRecord, TypingSummary, YearStats } from "@/features/typing/lib/types";
+/* The terminal's typing.md: my TypeRacer numbers as text. Reads typing-lite.json, never
+   typing.json, so the race array (only /typing needs it) stays out of the terminal bundle. */
+import lite from "@/data/typing/typing-lite.json";
+import type { TypingLite } from "@/features/typing/lib/types";
+
+const { summary: s, years, bestReplay } = lite as unknown as TypingLite;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const fmt = new Intl.NumberFormat("en");
 const monthYear = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
 
 /** The race `replay` animates: my fastest, with its keystroke log. */
-export const bestRace = bestReplay as ReplayRecord;
+export const bestRace = bestReplay;
 
 /** Text of typing.md: headline numbers, then the median speed per year as a bar. */
 export function typingMarkdown(): string {
-	const s = summary as TypingSummary;
 	// Years with a handful of races (2014, 2016) say nothing about speed.
-	const shown = (years as YearStats[]).filter((y) => y.races >= 20);
+	const shown = years.filter((y) => y.races >= 20);
 	return [
 		"# Typing",
 		"",

@@ -1,6 +1,7 @@
-"""Builds src/data/typing/typing.json, the snapshot behind /typing and the terminal's typing.md.
+"""Builds the typing snapshot: src/data/typing/typing.json for /typing, and typing-lite.json
+(summary, years, best race) for the terminal, which must not pull in the race array.
 
-Usage: python3 -I scripts/typing/build_typing.py <csv_dir> [out.json]
+Usage: python3 -I scripts/typing/build_typing.py <csv_dir> [out_dir]
 Reads the TypeRacer race-history CSV export. Keystroke logs are reduced to small
 aggregates here; the raw logs never leave this script.
 """
@@ -9,7 +10,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
 SRC = sys.argv[1]
-OUT = sys.argv[2] if len(sys.argv) > 2 else "src/data/typing/typing.json"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "src/data/typing"
 TZ = timedelta(hours=6)  # races are stored in UTC; the page talks in Dhaka time
 GHOST = (358, 7451)      # the same quote in 2018 and 2023; the page copy names both races
 PAIR = re.compile(r"(\D)(\d+)")
@@ -184,12 +185,14 @@ data = dict(
                                          slow=[dict(b=b_, ms=m) for b_, m in bigrams[-10:][::-1]]),
     rhythm=rhythm, breaks=breaks, warmup=warmup, byHour=by_hour,
     withinRace=[dict(seg=s_, cps=round(1000 / st.median(seg_ms[s_]), 2)) for s_ in range(10)],
-    pairs=pairs, ghost=dict(early=replay(GHOST[0]), late=replay(GHOST[1])), bestReplay=replay(best["n"]),
+    pairs=pairs, ghost=dict(early=replay(GHOST[0]), late=replay(GHOST[1])),
     races=[[r["n"], r["d"], r["wpm"], r["acc"], r["rank"], r["of"], r["tid"]] for r in R],
 )
-with open(OUT, "w", encoding="utf-8") as fh:
-    json.dump(data, fh, separators=(",", ":"), ensure_ascii=False)
-    fh.write("\n")
+lite = dict(summary=summary, years=years, bestReplay=replay(best["n"]))
+for name, payload in (("typing.json", data), ("typing-lite.json", lite)):
+    with open(f"{OUT}/{name}", "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, separators=(",", ":"), ensure_ascii=False)
+        fh.write("\n")
 
 # Numbers the page copy quotes, printed so a refresh can be checked against it.
 print(json.dumps(summary, indent=1))

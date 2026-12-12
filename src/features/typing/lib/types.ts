@@ -50,7 +50,7 @@ export interface YearStats {
 	back?: number | null;
 }
 
-/** Everything the build script writes; see scripts/typing/README.md. */
+/** typing.json: everything /typing needs; see scripts/typing/README.md. */
 export interface TypingSnapshot {
 	summary: TypingSummary;
 	powerLaw: { a: number; b: number; r2: number };
@@ -65,8 +65,14 @@ export interface TypingSnapshot {
 	/** Same quote a year or more apart: [first wpm, latest wpm, first year, latest year]. */
 	pairs: [number, number, number, number][];
 	ghost: { early: ReplayRecord; late: ReplayRecord };
-	bestReplay: ReplayRecord;
 	races: RaceRow[];
+}
+
+/** typing-lite.json: the small slice the terminal loads instead of the race array. */
+export interface TypingLite {
+	summary: TypingSummary;
+	years: YearStats[];
+	bestReplay: ReplayRecord;
 }
 
 /** Normalised /api/typing response. */
