@@ -6,8 +6,8 @@ terminal's `typing.md` and `replay`. It needs only Python 3.10+ (stdlib).
 
 ## Refresh from a new export
 
-1. On TypeRacer, export the full race history (Settings, Data export). You get
-   one CSV per 1,000 races, keystroke logs included.
+1. Export the full race history from TypeRacer. It comes as one CSV per 1,000
+   races, keystroke logs included.
 2. Keep the CSVs outside this repo. They hold every keystroke and are never
    committed.
 3. From the repo root:
