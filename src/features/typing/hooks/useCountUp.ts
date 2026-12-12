@@ -1,21 +1,24 @@
-/* Hero counters: tick from zero to the target once, the first time they are visible. */
-import { useEffect, useRef, useState } from "react";
+/* Hero counters: tick from zero to the target once, the first time they are visible.
+   Frames write straight into the element, so the count-up never re-renders React. */
+import { useEffect, useRef, type RefObject } from "react";
 import { tween } from "../lib/motion";
 
-/** Animated value of `target` once `active`; later target changes (live data) jump straight there. */
-export function useCountUp(target: number, active: boolean, ms = 900): number {
-	const [value, setValue] = useState(0);
+/** Animates `format(value)` into `ref` once `active`; later value changes (live data) jump straight there.
+    The 900 ms run starts only on first view, so it never runs off-screen long enough to need pausing. */
+export function useCountUp(ref: RefObject<HTMLElement>, value: number, active: boolean, format: (x: number) => string, ms = 900) {
 	const played = useRef(false);
 
 	useEffect(() => {
-		if (!active) return;
+		const el = ref.current;
+		if (!el || !active) return;
+		const show = (x: number) => {
+			el.textContent = format(x);
+		};
 		if (played.current) {
-			setValue(target);
+			show(value);
 			return;
 		}
 		played.current = true;
-		return tween(ms, (t) => setValue(target * t));
-	}, [active, target, ms]);
-
-	return value;
+		return tween(ms, (t) => show(value * t));
+	}, [ref, value, active, format, ms]);
 }
