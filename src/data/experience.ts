@@ -1,4 +1,4 @@
-import { experience as companies, companyPeriod, skillGroups } from "./site";
+import { experience as companies, companyPeriod, formatPeriod, skillGroups } from "./site";
 
 export interface Experience {
 	id: string;
@@ -22,22 +22,24 @@ export interface SkillCategory {
 	skills: string[];
 }
 
-// Selector off site.ts — collapses each company's promotion roles to its most
-// senior role for this legacy shape (the GUI shows the full promotion history).
-export const experiences: Experience[] = companies.map((c) => {
-	const senior = c.roles[c.roles.length - 1];
-	return {
-		id: c.id,
+// Selector off site.ts — one entry per role, newest first, so the terminal shows
+// the full promotion history with each role's own dates and highlights.
+export const experiences: Experience[] = companies.flatMap((c) =>
+	[...c.roles].reverse().map((role, i) => ({
+		id: `${c.id}-${i}`,
 		company: c.formerName
 			? `${c.company} (formerly ${c.formerName})`
 			: c.company,
-		role: senior.title,
-		period: companyPeriod(c) || "—",
-		type: senior.type ?? "",
-		achievements: senior.highlights ?? [],
-		technologies: senior.technologies ?? [],
-	};
-});
+		role: role.title,
+		period:
+			(c.roles.length > 1
+				? formatPeriod(role.start, role.end)
+				: companyPeriod(c)) || "—",
+		type: role.type ?? "",
+		achievements: role.highlights ?? [],
+		technologies: role.technologies ?? [],
+	})),
+);
 
 export const skillCategories: SkillCategory[] = skillGroups.map((g) => ({
 	title: g.title,

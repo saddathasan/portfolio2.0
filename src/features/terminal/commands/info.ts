@@ -1,7 +1,7 @@
 import { aboutInfo } from "@/data/about";
 import { skills } from "@/data/skills";
 import { experiences } from "@/data/experience";
-import { projects } from "@/data/projects";
+import { projectsMarkdown } from "../lib/projects-doc";
 import { contactInfo } from "@/data/contact";
 import type { Command } from "../engine/types";
 
@@ -34,24 +34,9 @@ export const infoCommands: Command[] = [
 	},
 	{
 		name: "projects",
-		description: "List projects, or open one: projects <name>",
-		usage: "projects [name]",
+		description: "Every project, newest first (same as cat projects.md)",
 		group: "Profile",
-		run: ({ argStr }) => {
-			if (!argStr) {
-				return (
-					"Projects:\n" +
-					projects.map((p) => `  • ${p.title}`).join("\n") +
-					"\n\nType 'projects <name>' for details."
-				);
-			}
-			const match = projects.find((p) =>
-				p.title.toLowerCase().includes(argStr.toLowerCase())
-			);
-			return match
-				? { ...match, displayType: "project" }
-				: `projects: '${argStr}' not found (type 'projects' to list)`;
-		},
+		run: () => ({ displayType: "markdown", text: projectsMarkdown() }),
 	},
 	{
 		name: "contact",

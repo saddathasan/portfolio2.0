@@ -39,8 +39,9 @@ describe("registry", () => {
 describe("resolvePath", () => {
 	it("resolves root, directories, and parent traversal", () => {
 		expect(resolvePath([], "/", initialFileSystem).node).toBe(initialFileSystem);
-		expect(resolvePath([], "projects", initialFileSystem).node?.type).toBe("directory");
-		expect(resolvePath(["projects"], "..", initialFileSystem).newPath).toEqual([]);
+		expect(resolvePath([], "blog", initialFileSystem).node?.type).toBe("directory");
+		expect(resolvePath(["blog"], "..", initialFileSystem).newPath).toEqual([]);
+		expect(resolvePath([], "projects.md", initialFileSystem).node?.type).toBe("file");
 		expect(resolvePath([], "does-not-exist", initialFileSystem).node).toBeNull();
 	});
 });
@@ -57,7 +58,9 @@ describe("command run()", () => {
 	it("ls at root lists known files", () => {
 		const out = findCommand("ls")!.run(makeCtx()) as string;
 		expect(out).toContain("about.md");
-		expect(out).toContain("projects/");
+		expect(out).toContain("blog/");
+		expect(out).toContain("projects.md");
+		expect(out).toContain("projects.json");
 	});
 
 	it("clear triggers ctx.clear and prints nothing", () => {

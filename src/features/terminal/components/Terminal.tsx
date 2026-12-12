@@ -94,7 +94,7 @@ export function Terminal() {
 		<>
 		<SEO
 			path="/"
-			description="Saddat Hasan — Full-Stack & DevOps Engineer. A terminal-first portfolio: type 'help' to explore, or 'gui' for the visual site."
+			description="Saddat Hasan — Senior Engineer. A terminal-first portfolio: type 'help' to explore, or 'gui' for the visual site."
 			jsonLd={personLd()}
 		/>
 		<div
@@ -119,10 +119,20 @@ export function Terminal() {
 			{/* Welcome + escape hatch — monochrome, quiet */}
 			<div className="mb-8 text-sm md:text-base border-l border-dashed border-gray-700 pl-4">
 				<p className="text-gray-200">Saddat Hasan</p>
-				<p className="text-gray-500">Full-Stack &amp; DevOps Engineer · Dhaka</p>
+				<p className="text-gray-500">Senior Engineer · Dhaka</p>
 				<p className="text-gray-500 text-xs mt-3">
 					Type <span className="text-gray-300">help</span> for commands, or{" "}
 					<span className="text-gray-300">ls</span> to explore.
+				</p>
+				<p className="text-gray-500 text-xs mt-3">
+					Projects I have worked on:{" "}
+					<button
+						type="button"
+						onClick={() => executeCommand("cat projects.md")}
+						className="text-gray-300 underline decoration-dashed underline-offset-4 hover:text-gray-100"
+					>
+						cat projects.md
+					</button>
 				</p>
 				<p className="text-gray-500 text-xs mt-3">
 					Not a developer? Type <span className="text-gray-300">gui</span> for the

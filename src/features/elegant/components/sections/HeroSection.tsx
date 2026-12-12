@@ -18,7 +18,7 @@ export function HeroSection() {
 
 			<Reveal delay={0.08}>
 				<h1 className="mt-6 font-display text-[clamp(2rem,6vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.02em] text-ink">
-					I build scalable web &amp; DevOps systems —{" "}
+					I design the platforms other teams build on —{" "}
 					<span className="font-serif italic font-normal text-ink-soft">
 						clean, considered, resilient.
 					</span>
@@ -29,8 +29,8 @@ export function HeroSection() {
 				<p className="mt-7 max-w-[46ch] text-[1.05rem] leading-[1.7] text-ink-soft">
 					I&apos;m <span className="text-ink">{profile.name}</span>, a{" "}
 					{profile.title.toLowerCase()} in {profile.location}. Currently at
-					InfinitiBit GmbH, building AI-powered products with React, FastAPI
-					&amp; PostgreSQL.
+					InfinitiBit GmbH, leading the architecture of a cloud-native platform:
+					event-driven services, observability and AI pipelines.
 				</p>
 			</Reveal>
 

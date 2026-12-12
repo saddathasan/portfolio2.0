@@ -1,4 +1,3 @@
-import type { Project } from "@/shared/types";
 import type { AboutInfo } from "@/data/about";
 import type { Experience, SkillCategory } from "@/data/experience";
 import type { ContactInfo } from "@/data/contact";
@@ -91,25 +90,40 @@ function AboutView({ data }: { data: AboutInfo }) {
 	);
 }
 
-function ProjectView({ data }: { data: Project }) {
+/** Payload of a text document `cat` prints, e.g. projects.md. */
+export interface MarkdownFilePayload {
+	displayType: "markdown";
+	text: string;
+}
+
+const URL_RE = /(https?:\/\/\S+)/;
+
+// Raw markdown, the way a pager like `bat` shows it: the markers stay visible,
+// each line kind gets its own colour, and URLs are clickable.
+function MarkdownFileView({ data }: { data: MarkdownFilePayload }) {
 	return (
-		<div className="mb-4 max-w-2xl">
-			<div className="text-gray-100">{data.title}</div>
-			<p className="mt-1 text-gray-300">{data.description}</p>
-			<div className="mt-3 space-y-1">
-				<Field label="stack">{data.technologies.join("  ·  ")}</Field>
-				{data.impact ? <Field label="impact">{data.impact}</Field> : null}
-				{data.liveUrl ? (
-					<Field label="live">
-						<Link href={data.liveUrl} />
-					</Field>
-				) : null}
-				{data.sourceUrl ? (
-					<Field label="code">
-						<Link href={data.sourceUrl} />
-					</Field>
-				) : null}
-			</div>
+		<div className="mb-4 max-w-3xl whitespace-pre-wrap">
+			{data.text.split("\n").map((line, i) => {
+				if (line === "---") {
+					return <div key={i} className="my-2 border-t border-dashed border-gray-800" />;
+				}
+				const tone = line.startsWith("# ")
+					? "font-semibold text-gray-100"
+					: line.startsWith("## ")
+						? "text-amber-300"
+						: line.startsWith("### ")
+							? "text-sky-300"
+							: line.startsWith("- ")
+								? "text-gray-400"
+								: "text-gray-300";
+				return (
+					<div key={i} className={`min-h-[1lh] ${tone}`}>
+						{line.split(URL_RE).map((part, j) =>
+							j % 2 === 1 ? <Link key={j} href={part} /> : part,
+						)}
+					</div>
+				);
+			})}
 		</div>
 	);
 }
@@ -301,8 +315,8 @@ export function OutputDisplay({ content }: OutputDisplayProps) {
 		if (content.displayType === "about") {
 			return <AboutView data={content as unknown as AboutInfo} />;
 		}
-		if (content.displayType === "project") {
-			return <ProjectView data={content as unknown as Project} />;
+		if (content.displayType === "markdown") {
+			return <MarkdownFileView data={content as unknown as MarkdownFilePayload} />;
 		}
 		if (content.displayType === "blog-listing") {
 			return <BlogListingView data={content as unknown as BlogListingPayload} />;
