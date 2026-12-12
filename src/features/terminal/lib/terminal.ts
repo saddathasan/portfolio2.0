@@ -1,8 +1,8 @@
 import { aboutInfo } from "@/data/about";
 import { contactInfo } from "@/data/contact";
 import { experiences } from "@/data/experience";
-import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
+import { projectsJson, projectsMarkdown } from "./projects-doc";
 import { buildBlogDirectory } from "@/features/blog/lib/terminal-fs";
 import type { BlogListingPayload } from "@/features/blog/lib/terminal-fs";
 
@@ -34,22 +34,6 @@ export interface CommandHistory {
 
 // --- Virtual File System Construction ---
 
-const buildProjectsDirectory = (): Record<string, FileSystemNode> => {
-	const projectFiles: Record<string, FileSystemNode> = {};
-	projects.forEach((project) => {
-		const fileName = project.title.toLowerCase().replace(/[^a-z0-9]/g, "-") + ".md";
-		projectFiles[fileName] = {
-			name: fileName,
-			type: "file",
-			content: {
-				...project,
-				displayType: "project", // Custom marker for rendering
-			},
-		};
-	});
-	return projectFiles;
-};
-
 export const initialFileSystem: FileSystemNode = {
 	name: "root",
 	type: "directory",
@@ -61,6 +45,16 @@ export const initialFileSystem: FileSystemNode = {
 				...aboutInfo,
 				displayType: "about",
 			},
+		},
+		"projects.md": {
+			name: "projects.md",
+			type: "file",
+			content: { displayType: "markdown", text: projectsMarkdown() },
+		},
+		"projects.json": {
+			name: "projects.json",
+			type: "file",
+			content: projectsJson,
 		},
 		"skills.json": {
 			name: "skills.json",
@@ -77,11 +71,6 @@ export const initialFileSystem: FileSystemNode = {
 			type: "file",
 			content: contactInfo,
 		},
-		projects: {
-			name: "projects",
-			type: "directory",
-			children: buildProjectsDirectory(),
-		},
 		blog: buildBlogDirectory(),
 		"README.md": {
 			name: "README.md",
@@ -93,6 +82,7 @@ Type 'help' to see available commands.
 Type 'ls' to list files.
 Type 'cat [filename]' to view content.
 Type 'cd [directory]' to navigate.
+Type 'cat projects.md' to see the projects I have worked on.
 			`.trim(),
 		},
 	},
