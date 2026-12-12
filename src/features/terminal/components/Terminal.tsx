@@ -105,13 +105,13 @@ export function Terminal() {
 		>
 			<ReturningVisitorHint onOpen={() => executeCommand("gui")} />
 
-			{/* ASCII Art Banner — dim, decorative. The art is ~78 chars wide, so
+			{/* ASCII Art Banner — dim, decorative. The art is ~95 chars wide, so
 			    its font-size scales with the viewport to always fit one line
 			    (it would otherwise clip off-screen on phones), capped at 0.75rem
 			    on desktop. */}
 			<pre
 				className="mb-6 select-none overflow-hidden leading-tight text-gray-700"
-				style={{ fontSize: "clamp(5px, 1.85vw, 0.75rem)" }}
+				style={{ fontSize: "clamp(4px, 1.5vw, 0.75rem)" }}
 			>
 				{BANNER}
 			</pre>
