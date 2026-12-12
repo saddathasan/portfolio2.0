@@ -40,3 +40,17 @@
 		animation: none;
 	}
 }
+
+/* Climb reveal: a paper-coloured cover over the plot that shrinks toward the right edge,
+   uncovering races in order. Transform-only, so it runs on the compositor. */
+.climb-cover {
+	position: absolute;
+	pointer-events: none;
+	background: var(--paper);
+	transform-origin: right center;
+	will-change: transform;
+	transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.climb-cover-off {
+	transform: scaleX(0);
+}
