@@ -24,8 +24,25 @@ export function GhostRace() {
 	const b = useReplay(late.ev);
 	const [you, setYou] = useState<You | null>(null);
 	const input = useRef<HTMLInputElement>(null);
-	const { start: startA, finish: finishA, reset: resetA } = a;
-	const { start: startB, finish: finishB, reset: resetB } = b;
+	const { start: startA, finish: finishA, reset: resetA, pause: pauseA, resume: resumeA } = a;
+	const { start: startB, finish: finishB, reset: resetB, pause: pauseB, resume: resumeB } = b;
+
+	// Hold both clocks while the lanes are off-screen, so no frames run for a race nobody sees.
+	useEffect(() => {
+		const el = ref.current;
+		if (!el || typeof IntersectionObserver === "undefined") return;
+		const io = new IntersectionObserver(([entry]) => {
+			if (entry.isIntersecting) {
+				resumeA();
+				resumeB();
+			} else {
+				pauseA();
+				pauseB();
+			}
+		});
+		io.observe(el);
+		return () => io.disconnect();
+	}, [ref, pauseA, pauseB, resumeA, resumeB]);
 
 	useEffect(() => {
 		if (!inView) return;
